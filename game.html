@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kotokista - ゲーム</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Game Header -->
+    <div class="game-header">
+      <a href="index.html" class="back-link">← メニュー</a>
+      <div class="game-controls">
+        <button class="icon-btn" id="btn-speak" title="読み上げ">🔈</button>
+        <button class="icon-btn" id="btn-mute" title="ミュート">🔇</button>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <!-- Game Area -->
+    <div id="game-area" class="game-area">
+      <!-- Word Display -->
+      <div class="word-display" id="word-display">
+        <div class="japanese" id="display-japanese">単語の意味</div>
+        <div class="english" id="display-english">単語</div>
+        
+        <!-- 例文表示（単語モードのみ） -->
+        <div class="example-label hidden" id="example-label">例文：</div>
+        <div class="example-sentence hidden" id="display-example">
+          <!-- 該当単語は <span class="highlight-word">単語</span> で囲む -->
+        </div>
+        <div class="example-translation hidden" id="display-example-translation">
+          例文の日本語訳
+        </div>
+      </div>
+
+      <!-- Typing Area -->
+      <div class="typing-area">
+        <div class="typing-display" id="typing-display"></div>
+        <div class="focus-hint hidden" id="focus-hint">
+          クリックしてタイピングを開始
+        </div>
+        <input 
+          type="text" 
+          id="hidden-input" 
+          class="hidden-input" 
+          autocomplete="off" 
+          spellcheck="false"
+        />
+      </div>
+
+      <!-- Live Stats -->
+      <div class="live-stats">
+        <div class="live-stat">
+          <div class="value" id="live-wpm">0</div>
+          <div class="label">WPM</div>
+        </div>
+        <div class="live-stat">
+          <div class="value" id="live-accuracy">0%</div>
+          <div class="label">正確率</div>
+        </div>
+        <div class="live-stat">
+          <div class="value" id="live-progress">0/0</div>
+          <div class="label">進捗</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="result-screen hidden">
+      <h2>結果</h2>
+
+      <!-- Result Circles -->
+      <div class="result-circles">
+        <!-- WPM Circle -->
+        <div class="result-circle">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="54" class="bg"></circle>
+            <circle cx="60" cy="60" r="54" class="fill" id="wpm-circle-fill"></circle>
+          </svg>
+          <div class="circle-value" id="result-wpm">0</div>
+          <div class="circle-label">WPM</div>
+        </div>
+
+        <!-- Accuracy Circle -->
+        <div class="result-circle">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="54" class="bg"></circle>
+            <circle cx="60" cy="60" r="54" class="fill" id="accuracy-circle-fill"></circle>
+          </svg>
+          <div class="circle-value" id="result-accuracy">0%</div>
+          <div class="circle-label">正確率</div>
+        </div>
+      </div>
+
+      <!-- Mistakes List (修正: ポイント表示削除) -->
+      <div class="mistakes-list hidden" id="mistakes-list">
+        <h3>間違えた箇所</h3>
+        <div id="mistakes-items"></div>
+      </div>
+
+      <!-- Result Actions -->
+      <div class="result-actions">
+        <button class="btn btn-primary" id="btn-retry">もう一度</button>
+        <a href="index.html" class="btn btn-primary">メニューへ</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

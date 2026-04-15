@@ -1,0 +1,38 @@
+/* ===== Stats Grid (修正: 2列に変更) ===== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ===== 以下の削除 ===== */
+/* .daily-bonus 関連 - 削除 */
+/* .basic-category-grid 関連 - 削除 */
+/* .basic-category-btn 関連 - 削除 */
+
+/* ===== 追加: 例文表示関連スタイル ===== */
+.word-display .example-label {
+  font-size: 0.75rem;
+  color: var(--usuzumi);
+  margin-top: 1rem;
+}
+
+.word-display .example-sentence {
+  font-size: 1rem;
+  color: var(--kinari);
+  margin-top: 0.25rem;
+  line-height: 1.5;
+}
+
+.word-display .example-translation {
+  font-size: 0.85rem;
+  color: var(--usuzumi);
+  margin-top: 0.3rem;
+  font-style: italic;
+}
+
+.word-display .highlight-word {
+  color: var(--shu);
+  font-weight: 600;
+}
